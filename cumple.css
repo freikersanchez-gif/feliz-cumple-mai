@@ -1,0 +1,106 @@
+:root {
+    --rosa-brillante: #ff4785;
+    --azul-galactico: #00d4ff;
+    --naranja-ardiente: #ff6a00;
+}
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    background-color: #050508;
+    color: white;
+    overflow: hidden;
+}
+
+.oculto { display: none !important; }
+
+/* Tu Pantalla de Inicio original con degradado animado */
+.contenedor-principal {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ee9ca7, #ffdde1, #b91d73);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    text-align: center;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.fuente-fiesta { font-family: 'Pacifico', cursive; font-size: 3.5rem; margin-bottom: 20px; }
+
+.botones { display: flex; gap: 20px; z-index: 10; }
+.btn-lujoso { padding: 15px 30px; border-radius: 50px; border: none; background: white; color: var(--rosa-brillante); font-weight: 700; cursor: pointer; transition: 0.3s; }
+.btn-lujoso:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+.btn-minimal { padding: 15px 30px; background: rgba(255, 255, 255, 0.2); border-radius: 50px; border: 1px solid white; color: white; cursor: pointer; }
+
+/* GALAXIA: Unión de fondo oscuro con tus nebulosas */
+.galaxia { 
+    position: fixed; 
+    inset: 0; 
+    background: radial-gradient(circle at center, #1a1a2e 0%, #020205 100%); 
+    z-index: 1000; 
+}
+
+.nebulosa { 
+    position: absolute; 
+    width: 600px; height: 600px; 
+    filter: blur(120px); 
+    opacity: 0.2; 
+    border-radius: 50%;
+    animation: deriva 15s infinite alternate;
+}
+.n1 { background: var(--rosa-brillante); top: -10%; left: -10%; }
+.n2 { background: var(--azul-galactico); bottom: -10%; right: -10%; animation-delay: -5s; }
+
+@keyframes deriva {
+    from { transform: translate(0,0); }
+    to { transform: translate(50px, 50px); }
+}
+
+/* Efecto del Planeta del ejemplo */
+.luces-planeta {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,106,0,0.3) 0%, rgba(0,0,0,0) 70%);
+    z-index: 1040;
+}
+
+.planeta {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 70px; height: 70px;
+    background: radial-gradient(circle, #101015 0%, #4a0000 70%, #ff6a00 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 60px 10px rgba(255, 106, 0, 0.7);
+    z-index: 1050;
+    animation: latido 4s infinite ease-in-out;
+}
+
+@keyframes latido {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* Frases con estilo de cristal */
+.palabra-flotante {
+    position: absolute;
+    padding: 12px 22px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: grab;
+    z-index: 1100;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: opacity 1s ease;
+}
